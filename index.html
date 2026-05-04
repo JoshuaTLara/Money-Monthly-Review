@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Money Monthly Review</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mark" aria-label="Money Monthly Review">
+        <span class="brand-icon" aria-hidden="true"><i data-lucide="wallet-cards"></i></span>
+        <span>
+          <strong>Monthly</strong>
+          <small id="brand-period">Local-first finance</small>
+        </span>
+      </div>
+
+      <nav class="tabs" aria-label="Main views">
+        <button class="tab-button is-active" type="button" data-view="review"><i data-lucide="home"></i>This month</button>
+        <button class="tab-button" type="button" data-view="year"><i data-lucide="calendar-days"></i>Year</button>
+        <button class="tab-button" type="button" data-view="whiteboard"><i data-lucide="history"></i>History</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="status-pill" id="storage-status">Local</div>
+        <button class="settings-button tab-button" type="button" data-view="settings" aria-label="Settings">
+          <i data-lucide="settings"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="app-shell">
+    <section class="view is-active" id="view-review" aria-labelledby="review-heading">
+      <div class="ritual-hero">
+        <div class="ritual-copy">
+          <p class="eyebrow" id="ritual-eyebrow">The monthly ritual</p>
+          <h1 id="review-heading">Let's review the month.</h1>
+          <p>Four small steps. Should take about ten minutes with a coffee.</p>
+        </div>
+        <aside class="net-card" id="current-net-card" aria-label="Net this month"></aside>
+      </div>
+
+      <div class="ritual-stepper" id="monthly-stepper" aria-label="Monthly review progress"></div>
+
+      <section class="ritual-stage panel" id="import-stage" aria-labelledby="import-heading">
+        <div class="stage-heading">
+          <div>
+            <h2 id="import-heading">Bring in this month</h2>
+            <p>A CSV from your bank, or use demo data to look around first.</p>
+          </div>
+        </div>
+
+        <div id="drop-zone" class="drop-zone" tabindex="0" role="button">
+          <span class="upload-icon" aria-hidden="true"><i data-lucide="upload"></i></span>
+          <strong>Drop a CSV here</strong>
+          <span>or click to choose a bank export</span>
+        </div>
+        <input type="file" id="file-input" accept=".csv,text/csv" hidden />
+
+        <div class="stage-actions">
+          <button class="secondary-button" type="button" id="demo-data-button"><i data-lucide="wand-sparkles"></i>Try demo data</button>
+          <button class="primary-button" type="button" id="import-continue-button"><span>Continue</span><i data-lucide="arrow-right"></i></button>
+          <button class="ghost-button" type="button" id="clear-current-button">Clear</button>
+        </div>
+
+        <details class="format-help">
+          <summary>Supported CSV formats</summary>
+          <ul>
+            <li>Wells Fargo checking exports with DATE, DESCRIPTION, AMOUNT, CHECK #, STATUS.</li>
+            <li>Legacy Wells Fargo five-column exports without headers.</li>
+            <li>US Bank exports with Date, Transaction, Name, Memo, Amount.</li>
+            <li>Unknown formats use a best-effort preview before you accept the import.</li>
+          </ul>
+        </details>
+
+        <div id="import-preview" class="import-preview-slot"></div>
+      </section>
+
+      <section class="ritual-stage" id="review-workbench">
+        <div class="empty-state">
+          <div class="empty-state-stack">
+            <i data-lucide="list-checks"></i>
+            <strong>Your categorizing inbox will appear here.</strong>
+            <span>Accept an import first, then this becomes a focused monthly review.</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="hidden-actions" hidden>
+        <button class="secondary-button" type="button" id="copy-current-summary"><i data-lucide="copy"></i>Copy summary</button>
+        <button class="primary-button" type="button" id="save-month-button">Save month</button>
+      </div>
+    </section>
+
+    <section class="view" id="view-year" aria-labelledby="year-heading">
+      <div class="simple-page-heading">
+        <p class="eyebrow">Browse</p>
+        <h1 id="year-heading">Year so far</h1>
+        <p id="year-subtitle">A glance at the shape of your year.</p>
+      </div>
+      <div id="year-content" class="empty-state">
+        Saved months will appear here with year-to-date totals and simple trends.
+      </div>
+    </section>
+
+    <section class="view" id="view-whiteboard" aria-labelledby="whiteboard-heading">
+      <div class="simple-page-heading">
+        <p class="eyebrow">Browse</p>
+        <h1 id="whiteboard-heading">Past months</h1>
+        <p>Every review you've saved.</p>
+      </div>
+      <div class="history-toolbar">
+        <select id="whiteboard-month-select" aria-label="Choose saved month"></select>
+        <button class="secondary-button" type="button" id="copy-whiteboard-button"><i data-lucide="copy"></i>Copy</button>
+        <button class="secondary-button" type="button" id="print-whiteboard-button"><i data-lucide="printer"></i>Print</button>
+      </div>
+      <div id="whiteboard-content" class="empty-state">
+        Save a month to build your monthly history.
+      </div>
+    </section>
+
+    <section class="view" id="view-settings" aria-labelledby="settings-heading">
+      <div class="simple-page-heading">
+        <p class="eyebrow">Settings</p>
+        <h1 id="settings-heading">Rules &amp; backup</h1>
+        <p>Admin stuff, out of the way of the monthly ritual.</p>
+      </div>
+
+      <section class="settings-section" aria-labelledby="rules-heading">
+        <div class="settings-summary-card">
+          <div>
+            <h2 id="rules-heading"><i data-lucide="tags"></i>Auto-categorize rules</h2>
+            <p id="rules-summary-line">Rules apply to every import.</p>
+          </div>
+          <div class="button-row">
+            <button class="secondary-button" type="button" id="export-rules-button"><i data-lucide="download"></i>Export</button>
+            <button class="secondary-button" type="button" id="import-rules-button"><i data-lucide="upload"></i>Import</button>
+          </div>
+        </div>
+        <input type="file" id="rules-file-input" accept="application/json,.json" hidden />
+        <div id="rules-content"></div>
+      </section>
+
+      <section class="settings-section" aria-labelledby="backup-heading">
+        <div class="settings-summary-card">
+          <div>
+            <h2 id="backup-heading"><i data-lucide="database"></i>Backup &amp; restore</h2>
+            <p>Your data lives in this browser. Export it anywhere.</p>
+          </div>
+        </div>
+        <div class="backup-grid">
+          <section class="panel">
+            <span class="backup-icon download-icon" aria-hidden="true"><i data-lucide="download"></i></span>
+            <h3>Export backup</h3>
+            <p>Download a JSON file with every saved month, rule, and note.</p>
+            <button class="primary-button" type="button" id="export-backup-button"><i data-lucide="download"></i>Export JSON</button>
+          </section>
+          <section class="panel">
+            <span class="backup-icon upload-backup-icon" aria-hidden="true"><i data-lucide="upload"></i></span>
+            <h3>Restore</h3>
+            <p>Choose a previous JSON backup to merge it back in.</p>
+            <button class="secondary-button" type="button" id="import-backup-button"><i data-lucide="upload"></i>Restore</button>
+            <input type="file" id="backup-file-input" accept="application/json,.json" hidden />
+          </section>
+        </div>
+        <div id="backup-content" class="backup-note"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="app-footer">Built for quiet monthly conversations about money.</footer>
+
+  <template id="transaction-row-template">
+    <tr>
+      <td><input class="txn-check" type="checkbox" /></td>
+      <td class="txn-date"></td>
+      <td class="txn-description"></td>
+      <td class="txn-amount"></td>
+      <td>
+        <select class="txn-category"></select>
+      </td>
+    </tr>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="./categories.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
